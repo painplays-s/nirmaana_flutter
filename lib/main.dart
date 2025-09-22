@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'screens/auth_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+import 'utils/routing.dart';
 import 'viewmodels/auth_view_model.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(); // ✅ Firebase init
   runApp(const MyApp());
 }
 
@@ -12,16 +16,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<AuthViewModel>(
-      create: (_) => AuthViewModel(),
+    return MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => AuthViewModel())],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Responsive Auth App',
+        title: 'Auth Demo',
+        initialRoute: AppRoutes.signIn, // Start with Sign In page
+        onGenerateRoute: AppRoutes.generateRoute, // ✅ uses routing.dart
         theme: ThemeData(
-          primarySwatch: Colors.indigo,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
+          primarySwatch: Colors.purple,
+          scaffoldBackgroundColor: Colors.white,
         ),
-        home: const AuthScreen(),
       ),
     );
   }

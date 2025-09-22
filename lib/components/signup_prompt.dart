@@ -9,8 +9,8 @@ class SignUpPrompt extends StatelessWidget {
   const SignUpPrompt({
     super.key,
     required this.onPressed,
-    this.text = "Don't have an account?",
-    this.linkText = "Sign Up",
+    required this.text,
+    required this.linkText,
   });
 
   @override
@@ -22,7 +22,7 @@ class SignUpPrompt extends StatelessWidget {
           text,
           style: TextStyle(
             color: Colors.white70,
-            fontSize: Responsive.safeFontSize(16),
+            fontSize: Responsive.safeFontSize(18),
           ),
         ),
         TextButton(
@@ -32,7 +32,7 @@ class SignUpPrompt extends StatelessWidget {
             style: TextStyle(
               color: Colors.orange.shade700,
               fontWeight: FontWeight.bold,
-              fontSize: Responsive.safeFontSize(16),
+              fontSize: Responsive.safeFontSize(18),
             ),
           ),
         ),

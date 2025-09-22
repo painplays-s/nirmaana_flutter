@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../utils/responsive.dart';
 import '../viewmodels/auth_view_model.dart';
-import '../components/auth_input_field.dart';
+import '../components/input_field.dart';
 import '../components/loading_button.dart';
-import '../components/header.dart';
+import '../components/title.dart';
 import '../components/signup_prompt.dart';
 import '../utils/colors.dart';
 import '../utils/spacing.dart';
+import '../utils/routing.dart';
 
-class AuthScreen extends StatelessWidget {
-  const AuthScreen({super.key});
+class SignUpScreen extends StatelessWidget {
+  const SignUpScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,61 +25,57 @@ class AuthScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Header(
-                icon: Icons.lock_person,
-                title: 'Welcome Back!',
-                subtitle: 'Log in to your account',
+              SizedBox(height: Responsive.height(40)),
+              const ScreenTitle(
+                icon: Icons.person_add,
+                title: 'New Here!',
+                subtitle: 'Create a new account',
               ),
-              SizedBox(height: AppSpacing.s40),
+              SizedBox(height: Spacing.s40),
 
-              AuthInputField(
+              InputField(
                 hintText: 'Email',
                 icon: Icons.email,
                 onChanged: (val) => context.read<AuthViewModel>().setEmail(val),
                 keyboardType: TextInputType.emailAddress,
               ),
-              SizedBox(height: AppSpacing.s20),
+              SizedBox(height: Spacing.s20),
 
-              AuthInputField(
+              InputField(
                 hintText: 'Password',
                 icon: Icons.lock,
                 obscureText: true,
                 onChanged: (val) =>
                     context.read<AuthViewModel>().setPassword(val),
               ),
-              SizedBox(height: AppSpacing.s15),
+              SizedBox(height: Spacing.s20),
 
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () =>
-                      context.read<AuthViewModel>().forgotPassword(),
-                  child: Text(
-                    'Forgot Password?',
-                    style: TextStyle(
-                      color: AppColors.textMuted,
-                      fontSize: Responsive.safeFontSize(14),
-                    ),
-                  ),
-                ),
+              InputField(
+                hintText: 'Confirm Password',
+                icon: Icons.lock_outline,
+                obscureText: true,
+                onChanged: (val) =>
+                    context.read<AuthViewModel>().setConfirmPassword(val),
               ),
-              SizedBox(height: AppSpacing.s30),
+              SizedBox(height: Spacing.s30),
 
               Consumer<AuthViewModel>(
                 builder: (context, authVM, _) {
                   return LoadingButton(
-                    text: 'LOGIN',
+                    text: 'REGISTER',
                     isLoading: authVM.isLoading,
-                    onPressed: () => authVM.login(),
+                    onPressed: () => authVM.register(),
                   );
                 },
               ),
-              SizedBox(height: AppSpacing.s30),
+              SizedBox(height: Spacing.s30),
 
               SignUpPrompt(
-                onPressed: () =>
-                    context.read<AuthViewModel>().navigateToSignUp(),
+                text: "Already have an account!",
+                linkText: "Sign In",
+                onPressed: () => Navigator.pushNamed(context, AppRoutes.signIn),
               ),
+              SizedBox(height: Responsive.height(40)),
             ],
           ),
         ),

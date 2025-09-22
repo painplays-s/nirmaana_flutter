@@ -1,6 +1,6 @@
 import 'responsive.dart';
 
-class AppSpacing {
+class Spacing {
   static double get s8 => Responsive.height(8);
   static double get s10 => Responsive.height(10);
   static double get s15 => Responsive.height(15);

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import '../utils/responsive.dart';
 
-class AuthInputField extends StatelessWidget {
+class InputField extends StatelessWidget {
   final String hintText;
   final IconData icon;
   final bool obscureText;
   final ValueChanged<String> onChanged;
   final TextInputType keyboardType;
 
-  const AuthInputField({
+  const InputField({
     super.key,
     required this.hintText,
     required this.icon,
